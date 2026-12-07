@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     private EditText input;
     private Button btnScan;
     private Button btnGo;
+    private Button btnIptv;
 
     private View customView;
     private WebChromeClient.CustomViewCallback customCb;
@@ -81,12 +82,51 @@ public class MainActivity extends Activity {
         buildConnect();
         setContentView(root);
 
-        String saved = prefs.getString("server", "");
+        noFallback = getIntent().getBooleanExtra("nofb", false);
+        final String saved = prefs.getString("server", "");
         if (!saved.isEmpty()) {
-            open(saved);
+            if (hasIptv() && !noFallback) {
+                // PC éteint ? alors IPTV seul. On vérifie vite avant d'ouvrir.
+                showConnect("Connexion au serveur…");
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final boolean up = pingBase(saved);
+                        ui.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (up) open(saved); else startIptv(true);
+                            }
+                        });
+                    }
+                }).start();
+            } else {
+                open(saved);
+            }
         } else {
             showConnect("Recherche du serveur…");
             scan();
+        }
+    }
+
+    private boolean noFallback = false;
+
+    private boolean hasIptv() {
+        return !prefs.getString("xt_host", "").isEmpty() && !prefs.getString("xt_user", "").isEmpty();
+    }
+
+    /** Ouvre le mode IPTV seul (sans PC). */
+    private void startIptv(boolean closeThis) {
+        startActivity(new android.content.Intent(this, IptvActivity.class));
+        if (closeThis) finish();
+    }
+
+    private boolean pingBase(String base) {
+        try {
+            URL u = new URL(base);
+            return ping(u.getHost(), u.getPort() > 0 ? u.getPort() : DEFAULT_PORT);
+        } catch (Exception e) {
+            return false;
         }
     }
 
@@ -287,6 +327,15 @@ public class MainActivity extends Activity {
         add(connect, label("ou saisissez l’adresse affichée par le serveur :", 14, 0xFF9AA3AA), 20);
         add(connect, input, 4);
         add(connect, btnGo, 8);
+        add(connect, label("PC éteint ? Regardez votre IPTV directement :", 14, 0xFF9AA3AA), 24);
+        btnIptv = button("IPTV sans le PC");
+        add(connect, btnIptv, 8);
+        btnIptv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startIptv(false);
+            }
+        });
 
         btnScan.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -414,6 +463,10 @@ public class MainActivity extends Activity {
                             });
                         }
                         if (left.decrementAndGet() == 0 && !done.get()) {
+                            if (hasIptv() && !noFallback) {
+                                ui.post(new Runnable() { @Override public void run() { startIptv(true); } });
+                                return;
+                            }
                             scanEnded("Serveur introuvable. Lancez TBSA-Serveur sur le PC (meme Wi-Fi), "
                                     + "autorisez-le dans le pare-feu, puis reessayez ou saisissez l'adresse.");
                         }

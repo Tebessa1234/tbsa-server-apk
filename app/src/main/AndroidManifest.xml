@@ -41,6 +41,12 @@
             android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation|smallestScreenSize|screenLayout|uiMode">
         </activity>
 
+        <activity
+            android:name=".IptvActivity"
+            android:label="TBSA IPTV"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation|smallestScreenSize|screenLayout|uiMode" />
+
         <activity-alias
             android:name=".TileA"
             android:targetActivity=".MainActivity"

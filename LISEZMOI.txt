@@ -1,1 +1,8 @@
 Voir LISEZMOI-STICK.txt (guide complet : obtenir l'APK sans rien installer, puis l'installer sur le stick TV).
+
+Version 2.0 : mode « IPTV sans le PC »
+  - Écran de connexion : bouton « IPTV sans le PC » ; saisissez adresse, utilisateur et mot de passe Xtream (Tester / Enregistrer).
+  - Si le PC est éteint au lancement, l'application ouvre directement l'IPTV (si les identifiants sont enregistrés).
+  - TV en direct, Films, Séries, favoris (maintenir OK ou touche Menu), recherche, tri, reprise de lecture.
+  - Dans le lecteur : Haut/Bas = chaîne suivante/précédente, Gauche/Droite = -/+ 10 s, OK = pause.
+  - « Se connecter au PC » (accueil IPTV) retourne à l'interface complète.
