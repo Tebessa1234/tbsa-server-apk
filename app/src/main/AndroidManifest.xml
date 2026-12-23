@@ -17,7 +17,7 @@
     </queries>
 
     <application
-        android:label="TBSA"
+        android:label="Média Player"
         android:icon="@drawable/banner"
         android:banner="@drawable/banner"
         android:theme="@style/AppTheme"
@@ -35,7 +35,7 @@
             android:name=".MainActivity"
             android:icon="@drawable/banner"
             android:banner="@drawable/banner"
-            android:label="TBSA"
+            android:label="Média Player"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation|smallestScreenSize|screenLayout|uiMode">
@@ -51,7 +51,7 @@
             android:name=".TileA"
             android:targetActivity=".MainActivity"
             android:exported="true"
-            android:label="TBSA A"
+            android:label="Média Player"
             android:icon="@drawable/icon_a"
             android:banner="@drawable/banner_a">
             <intent-filter>
@@ -64,7 +64,7 @@
             android:name=".TileB"
             android:targetActivity=".MainActivity"
             android:exported="true"
-            android:label="TBSA B"
+            android:label="Média Player 2"
             android:icon="@drawable/banner_b"
             android:banner="@drawable/banner_b">
             <intent-filter>
@@ -78,7 +78,7 @@
             android:name=".TileC"
             android:targetActivity=".MainActivity"
             android:exported="true"
-            android:label="TBSA C"
+            android:label="Média Player 3"
             android:icon="@drawable/icon_c"
             android:banner="@drawable/banner_c">
             <intent-filter>
@@ -92,7 +92,7 @@
             android:name=".TileD"
             android:targetActivity=".MainActivity"
             android:exported="true"
-            android:label="TBSA D"
+            android:label="Média Player 4"
             android:icon="@drawable/banner_d"
             android:banner="@drawable/banner_d">
             <intent-filter>
