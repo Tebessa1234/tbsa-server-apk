@@ -57,11 +57,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
 
         <activity-alias
             android:name=".TileB"
+            android:enabled="false"
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:label="Média Player 2"
@@ -76,6 +78,7 @@
 
         <activity-alias
             android:name=".TileC"
+            android:enabled="false"
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:label="Média Player 3"
@@ -90,6 +93,7 @@
 
         <activity-alias
             android:name=".TileD"
+            android:enabled="false"
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:label="Média Player 4"
