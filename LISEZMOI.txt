@@ -6,3 +6,6 @@ Version 2.0 : mode « IPTV sans le PC »
   - TV en direct, Films, Séries, favoris (maintenir OK ou touche Menu), recherche, tri, reprise de lecture.
   - Dans le lecteur : Haut/Bas = chaîne suivante/précédente, Gauche/Droite = -/+ 10 s, OK = pause.
   - « Se connecter au PC » (accueil IPTV) retourne à l'interface complète.
+
+
+v2.3 - Diagnostic : si la page reste vide (écran gris), un cadre noir affiche la cause (erreur JS, erreur HTTP). Toucher le cadre le ferme.

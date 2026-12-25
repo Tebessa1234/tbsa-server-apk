@@ -12,7 +12,10 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -64,6 +67,33 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customCb;
     private WebChromeClient chrome;
+    private TextView diag;
+    private final StringBuilder diagLog = new StringBuilder();
+
+    private void diagAdd(String line) {
+        if (diagLog.length() < 1500) diagLog.append(line).append('\n');
+    }
+
+    /* Diagnostic : si la page reste vide, affiche la cause à l'écran (appui long = fermer). */
+    private void diagCheck() {
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (web == null || web.getVisibility() != View.VISIBLE) return;
+                web.evaluateJavascript("(document.body?document.body.innerText.length:-1)+'|'+document.readyState+'|'+navigator.userAgent", new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String v) {
+                        String t = v == null ? "null" : v;
+                        boolean blank = t.startsWith("\"-1|") || t.startsWith("\"0|") || t.equals("null");
+                        if (blank || diagLog.length() > 0) {
+                            diag.setText("Diagnostic TBSA\nPage: " + t + "\n" + diagLog);
+                            diag.setVisibility(View.VISIBLE);
+                        }
+                    }
+                });
+            }
+        }, 7000);
+    }
     private WebView yt;
     private long ytBack = 0;
     private ExecutorService pool;
@@ -146,6 +176,17 @@ public class MainActivity extends Activity {
 
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageFinished(WebView v, String url) {
+                diagAdd("fini: " + url);
+                diagCheck();
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
+                diagAdd("HTTP " + (e == null ? "?" : e.getStatusCode()) + " " + (r == null ? "" : r.getUrl()));
+            }
+
+            @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r != null && r.isForMainFrame()) {
                     showConnect("Serveur injoignable. Vérifiez que TBSA-Serveur est lancé sur le PC.");
@@ -160,6 +201,12 @@ public class MainActivity extends Activity {
         });
 
         chrome = new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR) diagAdd("JS: " + m.message() + " (" + m.lineNumber() + ")");
+                return super.onConsoleMessage(m);
+            }
+
             @Override
             public void onShowCustomView(View view, CustomViewCallback cb) {
                 if (customView != null) {
@@ -189,6 +236,20 @@ public class MainActivity extends Activity {
 
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        diag = new TextView(this);
+        diag.setTextColor(0xFFFFFFFF);
+        diag.setBackgroundColor(0xE6000000);
+        diag.setTextSize(12);
+        diag.setPadding(24, 60, 24, 24);
+        diag.setVisibility(View.GONE);
+        diag.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                diag.setVisibility(View.GONE);
+            }
+        });
+        root.addView(diag, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
     }
 
     @SuppressWarnings("deprecation")
