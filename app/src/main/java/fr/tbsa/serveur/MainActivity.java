@@ -69,6 +69,7 @@ public class MainActivity extends Activity {
     private WebChromeClient chrome;
     private TextView diag;
     private final StringBuilder diagLog = new StringBuilder();
+    private String diagInfo = "";
 
     private void diagAdd(String line) {
         if (diagLog.length() < 1500) diagLog.append(line).append('\n');
@@ -85,8 +86,8 @@ public class MainActivity extends Activity {
                     public void onReceiveValue(String v) {
                         String t = v == null ? "null" : v;
                         boolean blank = t.startsWith("\"-1|") || t.startsWith("\"0|") || t.equals("null");
-                        if (blank || diagLog.length() > 0) {
-                            diag.setText("Diagnostic TBSA\nPage: " + t + "\n" + diagLog);
+                        if (blank) {
+                            diag.setText("Diagnostic TBSA\nPage: " + t + "\n" + diagInfo + "\n" + diagLog);
                             diag.setVisibility(View.VISIBLE);
                         }
                     }
@@ -177,13 +178,14 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView v, String url) {
-                diagAdd("fini: " + url);
+                diagInfo = "fini: " + url;
                 diagCheck();
             }
 
             @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
-                diagAdd("HTTP " + (e == null ? "?" : e.getStatusCode()) + " " + (r == null ? "" : r.getUrl()));
+                String u = r == null ? "" : String.valueOf(r.getUrl());
+                if (!u.endsWith("favicon.ico")) diagAdd("HTTP " + (e == null ? "?" : e.getStatusCode()) + " " + u);
             }
 
             @Override

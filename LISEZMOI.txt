@@ -8,4 +8,4 @@ Version 2.0 : mode « IPTV sans le PC »
   - « Se connecter au PC » (accueil IPTV) retourne à l'interface complète.
 
 
-v2.3 - Diagnostic : si la page reste vide (écran gris), un cadre noir affiche la cause (erreur JS, erreur HTTP). Toucher le cadre le ferme.
+v2.4 - Diagnostic : si la page reste vide (écran gris), un cadre noir affiche la cause. Il ne s’affiche plus quand tout va bien.
